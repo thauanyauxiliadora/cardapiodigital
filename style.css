@@ -1,0 +1,233 @@
+/* ==========================================================
+   Chapa Quente - estilos
+   Sem animações nem transições, visual direto e realista.
+   ========================================================== */
+
+:root {
+  --carvao: #1b1714;
+  --carvao-2: #26201c;
+  --creme: #f7f2ea;
+  --papel: #ffffff;
+  --brasa: #f2a413;
+  --brasa-escura: #c97f00;
+  --molho: #b3341f;
+  --texto: #2a2420;
+  --texto-suave: #6b6159;
+  --borda: #e4dccf;
+  --raio: 14px;
+  --fonte-titulo: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --fonte-texto: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: auto; scroll-padding-top: 80px; }
+
+body {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--texto);
+  background: var(--creme);
+}
+
+body.sem-rolagem { overflow: hidden; }
+
+img { display: block; max-width: 100%; }
+h1, h2, h3 { font-family: var(--fonte-titulo); line-height: 1.05; margin: 0; }
+p { margin: 0; }
+ul { list-style: none; margin: 0; padding: 0; }
+a { color: inherit; text-decoration: none; }
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 3px solid var(--brasa); outline-offset: 2px; }
+
+.container { width: min(1160px, 100% - 40px); margin-inline: auto; }
+
+/* ---------- Botões ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: 600 1rem var(--fonte-texto);
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 24px;
+  cursor: pointer;
+}
+.btn--principal { background: var(--brasa); color: var(--carvao); }
+.btn--principal:hover { background: #ffb82e; }
+.btn--cheio { width: 100%; }
+.btn--texto { background: none; color: var(--texto-suave); text-decoration: underline; padding: 10px; width: 100%; }
+.btn--carrinho { background: transparent; color: #fff; border: 2px solid var(--brasa); padding: 8px 16px; }
+.btn--adicionar { background: var(--carvao); color: #fff; padding: 9px 18px; font-size: .95rem; }
+.btn--adicionar:hover { background: var(--molho); }
+
+.contador {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--brasa);
+  color: var(--carvao);
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+/* ---------- Topo ---------- */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--carvao);
+  color: #fff;
+  border-bottom: 1px solid #000;
+}
+.topo__barra { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; }
+.marca { display: flex; flex-direction: column; line-height: 1; }
+.marca__nome { font-family: var(--fonte-titulo); font-weight: 800; font-size: 1.9rem; text-transform: uppercase; letter-spacing: .02em; color: var(--brasa); }
+.marca__slogan { font-size: .78rem; color: #cfc6bb; margin-top: 3px; }
+.menu { display: flex; gap: 28px; }
+.menu a { font-weight: 500; padding: 6px 0; border-bottom: 2px solid transparent; }
+.menu a:hover { border-bottom-color: var(--brasa); }
+
+/* ---------- Hero ---------- */
+.hero {
+  background: var(--carvao);
+  color: #fff;
+  border-radius: 0 0 40px 40px;
+  padding: 56px 0 64px;
+}
+.hero__grade { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; }
+.hero__chamada { color: var(--brasa); font-weight: 600; margin-bottom: 14px; }
+.hero h1 { font-size: clamp(2.8rem, 6vw, 4.8rem); font-weight: 800; text-transform: uppercase; letter-spacing: .01em; margin-bottom: 18px; }
+.hero__descricao { color: #ddd4c9; max-width: 46ch; margin-bottom: 28px; }
+
+.diferenciais { display: flex; flex-wrap: wrap; gap: 0; margin-top: 40px; }
+.diferenciais li { display: flex; flex-direction: column; padding: 0 22px; border-left: 1px solid #4a4038; max-width: 190px; }
+.diferenciais li:first-child { padding-left: 0; border-left: 0; }
+.diferenciais strong { font-size: .98rem; }
+.diferenciais span { font-size: .85rem; color: #b9afa3; }
+
+/* ---------- Fotos ---------- */
+.foto { position: relative; margin: 0; overflow: hidden; background: var(--carvao-2); }
+.foto img { width: 100%; height: 100%; object-fit: cover; }
+.foto--vazia::after {
+  content: attr(data-nome);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  text-align: center;
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  color: var(--brasa);
+  background: repeating-linear-gradient(135deg, #26201c 0 14px, #2d2621 14px 28px);
+}
+
+.hero__foto { border-radius: 24px; aspect-ratio: 4 / 3.4; box-shadow: 0 20px 40px rgba(0,0,0,.45); }
+
+/* ---------- Seção cardápio ---------- */
+.secao { padding: 72px 0; }
+.secao__cabecalho { margin-bottom: 28px; }
+.secao__cabecalho h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 800; text-transform: uppercase; margin-bottom: 8px; }
+.secao__cabecalho p { color: var(--texto-suave); max-width: 56ch; }
+
+.filtros { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+.filtro {
+  font: 600 .95rem var(--fonte-texto);
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--borda);
+  background: var(--papel);
+  color: var(--texto);
+  cursor: pointer;
+}
+.filtro:hover { border-color: var(--carvao); }
+.filtro[aria-pressed="true"] { background: var(--carvao); border-color: var(--carvao); color: #fff; }
+
+.grade-pratos { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; }
+
+.prato { background: var(--papel); border: 1px solid var(--borda); border-radius: var(--raio); overflow: hidden; display: flex; flex-direction: column; }
+.prato__foto { aspect-ratio: 4 / 3; }
+.selo { position: absolute; top: 12px; left: 12px; background: var(--molho); color: #fff; font-size: .78rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; }
+.prato__corpo { display: flex; flex-direction: column; gap: 8px; padding: 16px 16px 18px; flex: 1; }
+.prato__corpo h3 { font-size: 1.55rem; font-weight: 700; }
+.prato__desc { color: var(--texto-suave); font-size: .92rem; flex: 1; }
+.prato__rodape { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+.prato__preco { font-size: 1.15rem; }
+
+/* ---------- Entrega ---------- */
+.entrega { background: var(--carvao); color: #fff; padding: 64px 0; }
+.entrega__grade { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.entrega h2 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); font-weight: 800; text-transform: uppercase; margin-bottom: 16px; }
+.entrega__texto p { color: #ddd4c9; max-width: 46ch; margin-bottom: 26px; }
+.entrega__foto { border-radius: 24px; aspect-ratio: 16 / 10; }
+
+/* ---------- Rodapé ---------- */
+.rodape { background: #120f0d; color: #cfc6bb; padding: 48px 0 24px; }
+.rodape__grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; }
+.rodape h3 { font-size: 1.4rem; color: var(--brasa); margin-bottom: 8px; text-transform: uppercase; }
+.rodape__direitos { width: min(1160px, 100% - 40px); margin: 36px auto 0; padding-top: 18px; border-top: 1px solid #2d2621; font-size: .85rem; color: #8d8379; }
+
+/* ---------- Painel do pedido ---------- */
+.fundo { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 30; }
+.carrinho {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  width: min(440px, 100%);
+  background: var(--papel);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.carrinho__topo { display: flex; align-items: center; justify-content: space-between; padding: 20px; border-bottom: 1px solid var(--borda); }
+.carrinho__topo h2 { font-size: 2rem; font-weight: 800; text-transform: uppercase; }
+.fechar { font: 600 .95rem var(--fonte-texto); background: none; border: 1.5px solid var(--borda); border-radius: 999px; padding: 6px 16px; cursor: pointer; }
+.fechar:hover { border-color: var(--carvao); }
+
+.carrinho__vazio { padding: 32px 20px; color: var(--texto-suave); }
+.carrinho__lista { padding: 8px 20px; }
+.item { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--borda); }
+.item__info { display: flex; flex-direction: column; }
+.item__info span { font-size: .85rem; color: var(--texto-suave); }
+.item__qtd { display: flex; align-items: center; gap: 4px; }
+.item__qtd button { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--borda); background: var(--papel); font-size: 1.1rem; line-height: 1; cursor: pointer; }
+.item__qtd button:hover { border-color: var(--carvao); }
+.item__qtd span { min-width: 24px; text-align: center; font-weight: 600; }
+.item__subtotal { min-width: 78px; text-align: right; }
+
+.carrinho__rodape { padding: 8px 20px 24px; margin-top: auto; }
+.carrinho__rodape label { display: block; font-weight: 600; font-size: .9rem; margin: 14px 0 6px; }
+.carrinho__rodape input { width: 100%; font: inherit; padding: 11px 14px; border: 1.5px solid var(--borda); border-radius: 10px; background: var(--creme); color: var(--texto); }
+.carrinho__rodape input:focus { border-color: var(--carvao); outline: none; }
+.total { display: flex; justify-content: space-between; align-items: baseline; margin: 22px 0 14px; font-size: 1.1rem; }
+.total strong { font-family: var(--fonte-titulo); font-size: 2rem; }
+.erro { color: var(--molho); font-weight: 600; font-size: .92rem; margin-bottom: 12px; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 860px) {
+  .menu { display: none; }
+  .hero { padding: 36px 0 48px; border-radius: 0 0 28px 28px; }
+  .hero__grade, .entrega__grade { grid-template-columns: 1fr; gap: 32px; }
+  .hero__foto { order: -1; aspect-ratio: 16 / 11; }
+  .diferenciais { gap: 18px; }
+  .diferenciais li { padding: 0; border-left: 0; max-width: none; flex: 1 1 140px; }
+  .secao { padding: 52px 0; }
+}
+
+@media (max-width: 480px) {
+  .marca__slogan { display: none; }
+  .grade-pratos { grid-template-columns: 1fr; }
+  .item { grid-template-columns: 1fr auto; }
+  .item__subtotal { grid-column: 2; grid-row: 1; }
+  .item__qtd { grid-column: 1 / -1; }
+}
+

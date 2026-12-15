@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapa Quente | Cardápio digital</title>
+  <meta name="description" content="Cardápio digital da Chapa Quente: hambúrgueres artesanais, porções e bebidas. Monte seu pedido e envie pelo WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container topo__barra">
+      <a href="#inicio" class="marca" aria-label="Chapa Quente - início">
+        <span class="marca__nome">Chapa Quente</span>
+        <span class="marca__slogan">Hamburgueria artesanal</span>
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a href="#inicio">Início</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#entrega">Entrega</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <button class="btn btn--carrinho" id="abrirCarrinho" type="button" aria-label="Abrir pedido">
+        Meu pedido <span class="contador" id="contador">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero__grade">
+        <div class="hero__texto">
+          <p class="hero__chamada">Fresco, suculento e feito na hora</p>
+          <h1>Hambúrguer de verdade, direto da chapa.</h1>
+          <p class="hero__descricao">Carne moída todos os dias, pão macio selado na manteiga e queijo derretido do jeito certo. Escolha no cardápio e peça sem sair do celular.</p>
+          <a href="#cardapio" class="btn btn--principal">Ver cardápio</a>
+
+          <ul class="diferenciais">
+            <li><strong>Carne fresca</strong><span>Blend de 160 g moído no dia</span></li>
+            <li><strong>Entrega rápida</strong><span>Em média 35 minutos</span></li>
+            <li><strong>Higiene</strong><span>Cozinha aberta e embalagem lacrada</span></li>
+          </ul>
+        </div>
+        <figure class="hero__foto foto">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=80" alt="Hambúrguer artesanal com queijo cheddar, alface e tomate" data-nome="Chapa Clássico">
+        </figure>
+      </div>
+    </section>
+
+    <section class="secao" id="cardapio">
+      <div class="container">
+        <div class="secao__cabecalho">
+          <h2>Cardápio</h2>
+          <p>Escolha a categoria, adicione ao pedido e envie tudo de uma vez pelo WhatsApp.</p>
+        </div>
+
+        <div class="filtros" id="filtros" role="group" aria-label="Categorias do cardápio"></div>
+        <div class="grade-pratos" id="listaPratos"></div>
+      </div>
+    </section>
+
+    <section class="entrega" id="entrega">
+      <div class="container entrega__grade">
+        <div class="entrega__texto">
+          <h2>Bateu a fome? A gente leva até você.</h2>
+          <p>Monte o pedido no cardápio, informe seu endereço e envie pelo WhatsApp. Confirmamos o valor da entrega e o tempo na hora.</p>
+          <button class="btn btn--principal" id="pedirAgora" type="button">Fazer pedido</button>
+        </div>
+        <figure class="entrega__foto foto">
+          <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1000&q=80" alt="Hambúrguer com batatas fritas servido em bandeja" data-nome="Combo da casa">
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape" id="contato">
+    <div class="container rodape__grade">
+      <div>
+        <h3>Chapa Quente</h3>
+        <p>Rua das Brasas, 123 - Centro<br>São Paulo - SP</p>
+      </div>
+      <div>
+        <h3>Horário</h3>
+        <p>Terça a domingo<br>18h às 23h30</p>
+      </div>
+      <div>
+        <h3>Pedidos</h3>
+        <p>WhatsApp: (11) 90000-0000</p>
+      </div>
+    </div>
+    <p class="rodape__direitos">© 2026 Chapa Quente. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- Painel do pedido -->
+  <div class="fundo" id="fundo" hidden></div>
+  <aside class="carrinho" id="carrinho" aria-label="Meu pedido" hidden>
+    <div class="carrinho__topo">
+      <h2>Meu pedido</h2>
+      <button type="button" class="fechar" id="fecharCarrinho" aria-label="Fechar pedido">Fechar</button>
+    </div>
+
+    <ul class="carrinho__lista" id="itensCarrinho"></ul>
+    <p class="carrinho__vazio" id="carrinhoVazio">Seu pedido está vazio. Escolha um lanche no cardápio.</p>
+
+    <div class="carrinho__rodape" id="carrinhoRodape">
+      <label for="nomeCliente">Seu nome</label>
+      <input type="text" id="nomeCliente" placeholder="Ex.: Ana Souza" autocomplete="name">
+
+      <label for="enderecoCliente">Endereço de entrega</label>
+      <input type="text" id="enderecoCliente" placeholder="Rua, número e bairro" autocomplete="street-address">
+
+      <label for="obsCliente">Observações</label>
+      <input type="text" id="obsCliente" placeholder="Ex.: sem cebola, ponto da carne">
+
+      <div class="total"><span>Total</span><strong id="totalPedido">R$ 0,00</strong></div>
+      <p class="erro" id="erroPedido" role="alert" hidden></p>
+      <button type="button" class="btn btn--principal btn--cheio" id="enviarPedido">Enviar pedido pelo WhatsApp</button>
+      <button type="button" class="btn btn--texto" id="limparPedido">Limpar pedido</button>
+    </div>
+  </aside>
+
+  <script src="cardapio.js"></script>
+</body>
+</html>
